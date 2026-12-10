@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="متجر الربيع للأزياء العصرية — تشكيلة ملابس رجالية ونسائية وأطفال بخامات قطنية فاخرة وتصاميم مريحة." />
+  <title>الربيع | أزياء عصرية لجميع أفراد العائلة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="announcement-inner">
+      <span>✨ شحن سريع مجاني للطلبات فوق <strong>1,500 ج.م</strong> • استبدال واسترجاع مجاني خلال 14 يوماً</span>
+      <button type="button" class="promo-pill" onclick="copyAnnouncementCode('SPRING10')" title="اضغط لنسخ كود الخصم">
+        خصم 10% بكود: <strong>SPRING10</strong> 📋
+      </button>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="nav-container">
+      <div class="nav-right">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة" onclick="toggleMobileNav(true)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a href="#top" class="brand" onclick="returnToStore(); setFilter('all')">
+          <span class="brand-mark">🌿</span>
+          <span>الربيع<span class="brand-dot">.</span></span>
+        </a>
+      </div>
+
+      <nav class="desktop-nav" aria-label="التصنيفات الرئيسية">
+        <a href="#products" class="nav-link active" data-nav="all" onclick="returnToStore(false); setFilter('all')">الكل</a>
+        <a href="#products" class="nav-link" data-nav="men" onclick="returnToStore(false); setFilter('men')">رجالي</a>
+        <a href="#products" class="nav-link" data-nav="women" onclick="returnToStore(false); setFilter('women')">نسائي</a>
+        <a href="#products" class="nav-link" data-nav="kids" onclick="returnToStore(false); setFilter('kids')">أطفال</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-pill-btn owner-nav-btn" id="ownerPanelBtn" onclick="openAdminModal()" title="إدارة المنتجات والأسعار والصور">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span class="pill-label">إدارة المتجر</span>
+        </button>
+
+        <button type="button" class="icon-pill-btn" id="wishlistNavBtn" onclick="returnToStore(false); setFilter('wishlist'); document.getElementById('products').scrollIntoView({behavior:'smooth'})" title="المفضلة">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="pill-label">المفضلة</span>
+          <span class="pill-badge" id="wishlistCount">0</span>
+        </button>
+
+        <button type="button" class="cart-btn" id="cartBtn" onclick="toggleCart(true)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span>السلة</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide Navigation -->
+  <aside class="mobile-drawer" id="mobileNav" aria-label="قائمة الجوال">
+    <div class="drawer-header">
+      <h3>أقسام متجر الربيع</h3>
+      <button type="button" class="close-btn" onclick="toggleMobileNav(false)" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="#products" onclick="toggleMobileNav(false); returnToStore(false); setFilter('all')">جميع المنتجات</a>
+      <a href="#products" onclick="toggleMobileNav(false); returnToStore(false); setFilter('men')">تشكيلة الرجالي</a>
+      <a href="#products" onclick="toggleMobileNav(false); returnToStore(false); setFilter('women')">تشكيلة النسائي</a>
+      <a href="#products" onclick="toggleMobileNav(false); returnToStore(false); setFilter('kids')">ملابس الأطفال</a>
+      <a href="#products" onclick="toggleMobileNav(false); returnToStore(false); setFilter('wishlist')">المفضلة ❤️</a>
+      <a href="#admin" onclick="toggleMobileNav(false); openAdminModal(); return false;">إدارة المتجر (تعديل الأسعار والصور) ✏️</a>
+    </div>
+    <div class="mobile-nav-promo">
+      <p>استخدم كود <strong>SPRING10</strong> للحصول على خصم 10% على طلبك الأول.</p>
+    </div>
+  </aside>
+
+  <!-- Storefront View -->
+  <div id="storeView">
+    <!-- Editorial Hero -->
+    <section class="hero" id="top">
+      <div class="hero-box">
+        <div class="hero-content">
+          <span class="hero-eyebrow">تشكيلة ربيع 2026 الجديدة</span>
+          <h1>أناقة تتجدد مع الربيع</h1>
+          <p>اكتشف أحدث تشكيلات الملابس الرجالية والنسائية والأطفال المصممة من أجود الأقطان المصرية الطبيعية لتمنحك راحة وأناقة كل يوم.</p>
+          <div class="hero-cta-group">
+            <a href="#products" class="hero-cta primary" onclick="setFilter('all')">تسوّق التشكيلة الآن</a>
+            <a href="#products" class="hero-cta secondary" onclick="setFilter('women')">أزياء النسائي</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>100%</strong>
+              <span>قطن طبيعي مختار</span>
+            </div>
+            <div class="hero-stat">
+              <strong>24-48 ساعة</strong>
+              <span>توصيل سريع للمحافظات</span>
+            </div>
+            <div class="hero-stat">
+              <strong>4.9 ★</strong>
+              <span>تقييم عملائنا الموثق</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-collage">
+            <div class="collage-card main-card" data-hero-id="3" data-hero-label="فستان ميدي" onclick="openProductModal(Number(this.dataset.heroId))">
+              <img src="images/womens-midi-dress.png" alt="فستان ناعم متوسط الطول" />
+              <span class="collage-caption">فستان ميدي • 980 ج.م</span>
+            </div>
+            <div class="collage-side">
+              <div class="collage-card side-card" data-hero-id="2" data-hero-label="جاكيت ربيعي" onclick="openProductModal(Number(this.dataset.heroId))">
+                <img src="images/mens-spring-jacket.png" alt="جاكيت خفيف للربيع" />
+                <span class="collage-caption">جاكيت ربيعي • 1,150 ج.م</span>
+              </div>
+              <div class="collage-card side-card" data-hero-id="5" data-hero-label="طقم أطفال" onclick="openProductModal(Number(this.dataset.heroId))">
+                <img src="images/kids-cotton-set.png" alt="طقم أطفال قطني مرح" />
+                <span class="collage-caption">طقم أطفال • 520 ج.م</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust / Value Strip -->
+    <section class="trust-strip" aria-label="مميزات المتجر">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <span class="trust-icon">🧵</span>
+          <div>
+            <strong>خامات فاخرة</strong>
+            <span>قطن مصري ناعم ومريح للبشرة</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">🚚</span>
+          <div>
+            <strong>شحن لجميع المحافظات</strong>
+            <span>توصيل قياسي مجاني أو سريع خلال 24 ساعة</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">🔄</span>
+          <div>
+            <strong>استبدال واسترجاع مجاني</strong>
+            <span>خلال 14 يوماً بكل سهولة</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">🛡️</span>
+          <div>
+            <strong>طرق دفع مرنة</strong>
+            <span>عند الاستلام، بالبطاقة، أو المحفظة</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Catalog -->
+    <main id="products">
+      <div class="section-header">
+        <div>
+          <h2>المنتجات المختارة</h2>
+          <p class="section-sub" id="resultsCount">عرض 12 منتجاً من تشكيلة الربيع</p>
+        </div>
+
+        <div class="controls-bar">
+          <div class="search-box">
+            <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="searchInput" placeholder="ابحث عن قميص، فستان، أطفال..." oninput="handleSearch(this.value)" />
+            <button type="button" class="clear-search hidden" id="clearSearchBtn" onclick="clearSearch()" aria-label="مسح البحث">✕</button>
+          </div>
+
+          <select id="sortSelect" class="sort-select" onchange="handleSort(this.value)" aria-label="ترتيب المنتجات">
+            <option value="featured">الأكثر تميزاً</option>
+            <option value="price-asc">السعر: من الأقل للأعلى</option>
+            <option value="price-desc">السعر: من الأعلى للأقل</option>
+            <option value="rating">الأعلى تقييماً</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filters-row">
+        <div class="filters" role="tablist" aria-label="تصفية حسب القسم">
+          <button type="button" class="filter-btn active" data-filter="all" onclick="setFilter('all')">الكل <span class="filter-count" data-count="all">12</span></button>
+          <button type="button" class="filter-btn" data-filter="men" onclick="setFilter('men')">رجالي <span class="filter-count" data-count="men">4</span></button>
+          <button type="button" class="filter-btn" data-filter="women" onclick="setFilter('women')">نسائي <span class="filter-count" data-count="women">4</span></button>
+          <button type="button" class="filter-btn" data-filter="kids" onclick="setFilter('kids')">أطفال <span class="filter-count" data-count="kids">4</span></button>
+          <button type="button" class="filter-btn" data-filter="wishlist" onclick="setFilter('wishlist')">المفضلة ❤️ <span class="filter-count" data-count="wishlist">0</span></button>
+        </div>
+      </div>
+
+      <div class="grid" id="productsGrid"></div>
+
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon">🔍</div>
+        <h3 id="emptyStateTitle">لم نجد منتجات مطابقة</h3>
+        <p id="emptyStateDesc">جرّب البحث بكلمة أخرى أو تصفّح جميع الأقسام المتاحة.</p>
+        <button type="button" class="hero-cta primary" onclick="resetFilters()">عرض كل المنتجات</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Checkout View -->
+  <section class="checkout-wrapper hidden" id="checkoutView">
+    <!-- Checkout Progress Stepper -->
+    <div class="checkout-stepper" aria-label="مراحل إتمام الطلب">
+      <div class="step done">
+        <span class="step-num">✓</span>
+        <span>سلة التسوق</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step active">
+        <span class="step-num">2</span>
+        <span>الشحن والدفع</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <span>تأكيد الطلب</span>
+      </div>
+    </div>
+
+    <div class="checkout-topbar">
+      <h1>إتمام الطلب والدفع</h1>
+      <button type="button" class="back-store-btn" onclick="returnToStore()">
+        <span>→</span>
+        <span>العودة إلى المتجر</span>
+      </button>
+    </div>
+
+    <div class="checkout-grid">
+      <!-- Right Column: Customer, Shipping & Payment -->
+      <div>
+        <div class="checkout-card">
+          <h2>1. بيانات العميل والشحن</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="custName">الاسم الكامل *</label>
+              <input id="custName" type="text" placeholder="مثال: أحمد محمد علي" autocomplete="name" />
+              <span class="field-error" id="err-custName"></span>
+            </div>
+            <div class="form-group">
+              <label for="custPhone">رقم الهاتف *</label>
+              <input id="custPhone" type="tel" placeholder="01012345678" autocomplete="tel" maxlength="11" />
+              <span class="field-error" id="err-custPhone"></span>
+            </div>
+            <div class="form-group">
+              <label for="custEmail">البريد الإلكتروني (اختياري)</label>
+              <input id="custEmail" type="email" placeholder="name@example.com" autocomplete="email" />
+              <span class="field-error" id="err-custEmail"></span>
+            </div>
+            <div class="form-group">
+              <label for="custCity">المدينة / المحافظة *</label>
+              <select id="custCity">
+                <option value="">اختر المحافظة</option>
+                <option value="القاهرة">القاهرة</option>
+                <option value="الجيزة">الجيزة</option>
+                <option value="الإسكندرية">الإسكندرية</option>
+                <option value="الدقهلية">الدقهلية</option>
+                <option value="الشرقية">الشرقية</option>
+                <option value="المنوفية">المنوفية</option>
+                <option value="الغربية">الغربية</option>
+                <option value="أسيوط">أسيوط</option>
+                <option value="محافظات أخرى">محافظات أخرى</option>
+              </select>
+              <span class="field-error" id="err-custCity"></span>
+            </div>
+            <div class="form-group full">
+              <label for="custAddress">العنوان بالتفصيل *</label>
+              <input id="custAddress" type="text" placeholder="اسم الشارع، رقم العمارة، الدور، الشقة" autocomplete="street-address" />
+              <span class="field-error" id="err-custAddress"></span>
+            </div>
+            <div class="form-group full">
+              <label for="custNotes">ملاحظات التوصيل (اختياري)</label>
+              <textarea id="custNotes" rows="2" placeholder="أي تعليمات إضافية لمندوب التوصيل..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-card">
+          <h2>2. طريقة التوصيل</h2>
+          <div class="option-list">
+            <label class="option-card selected" id="shipStandardCard" onclick="selectShipping('standard')">
+              <div class="option-left">
+                <input type="radio" name="shipping" value="standard" checked />
+                <div>
+                  <div class="option-title">توصيل قياسي</div>
+                  <div class="option-sub">يصلك خلال 3 - 5 أيام عمل</div>
+                </div>
+              </div>
+              <span class="option-price">مجاناً</span>
+            </label>
+            <label class="option-card" id="shipExpressCard" onclick="selectShipping('express')">
+              <div class="option-left">
+                <input type="radio" name="shipping" value="express" />
+                <div>
+                  <div class="option-title">توصيل سريع (24 ساعة)</div>
+                  <div class="option-sub">يصلك في اليوم التالي • مجاني للطلبات فوق 1,500 ج.م</div>
+                </div>
+              </div>
+              <span class="option-price" id="expressPriceLabel">50 ج.م</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="checkout-card">
+          <h2>3. طريقة الدفع</h2>
+          <div class="option-list">
+            <label class="option-card selected" id="payCardOption" onclick="selectPayment('card')">
+              <div class="option-left">
+                <input type="radio" name="payment" value="card" checked />
+                <span class="option-icon">💳</span>
+                <div>
+                  <div class="option-title">البطاقة الائتمانية / الخصم المباشر</div>
+                  <div class="option-sub">Visa / Mastercard آمن ومشفر</div>
+                </div>
+              </div>
+            </label>
+            <div class="card-details-box" id="cardDetailsBox">
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label for="cardNumber">رقم البطاقة *</label>
+                  <input id="cardNumber" type="text" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" oninput="formatCardNumber(this)" />
+                  <span class="field-error" id="err-cardNumber"></span>
+                </div>
+                <div class="form-group">
+                  <label for="cardExpiry">تاريخ الانتهاء *</label>
+                  <input id="cardExpiry" type="text" inputmode="numeric" maxlength="5" placeholder="MM/YY" oninput="formatExpiry(this)" />
+                  <span class="field-error" id="err-cardExpiry"></span>
+                </div>
+                <div class="form-group">
+                  <label for="cardCvv">رمز الأمان CVV *</label>
+                  <input id="cardCvv" type="password" inputmode="numeric" maxlength="4" placeholder="123" />
+                  <span class="field-error" id="err-cardCvv"></span>
+                </div>
+              </div>
+            </div>
+
+            <label class="option-card" id="payCodOption" onclick="selectPayment('cod')">
+              <div class="option-left">
+                <input type="radio" name="payment" value="cod" />
+                <span class="option-icon">💵</span>
+                <div>
+                  <div class="option-title">الدفع عند الاستلام</div>
+                  <div class="option-sub">ادفع نقداً لمندوب الشحن بعد معاينة طلبك</div>
+                </div>
+              </div>
+            </label>
+
+            <label class="option-card" id="payWalletOption" onclick="selectPayment('wallet')">
+              <div class="option-left">
+                <input type="radio" name="payment" value="wallet" />
+                <span class="option-icon">📱</span>
+                <div>
+                  <div class="option-title">المحفظة الإلكترونية / فوري</div>
+                  <div class="option-sub">فودافون كاش، أورانج كاش، اتصالات كاش، أو فوري</div>
+                </div>
+              </div>
+            </label>
+            <div class="card-details-box hidden" id="walletDetailsBox">
+              <div class="form-group">
+                <label for="walletPhone">رقم المحفظة الإلكترونية *</label>
+                <input id="walletPhone" type="tel" maxlength="11" placeholder="01012345678" />
+                <span class="field-error" id="err-walletPhone"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Left Column: Order Summary -->
+      <div class="checkout-card summary-sticky">
+        <h2>ملخص الطلب</h2>
+        <div class="summary-items" id="checkoutItems"></div>
+
+        <div class="promo-hint-row">
+          <span>أكواد متاحة:</span>
+          <button type="button" class="promo-chip" onclick="usePromoCode('SPRING10')">SPRING10 (10%)</button>
+          <button type="button" class="promo-chip" onclick="usePromoCode('RABEA15')">RABEA15 (15%)</button>
+        </div>
+
+        <div class="promo-box">
+          <input id="promoInput" type="text" placeholder="أدخل كود الخصم" />
+          <button type="button" class="promo-btn" onclick="applyPromo()">تطبيق</button>
+        </div>
+        <div class="promo-msg" id="promoMsg"></div>
+
+        <div class="summary-totals">
+          <div class="summary-row">
+            <span>المجموع الفرعي</span>
+            <span id="summarySubtotal">0 ج.م</span>
+          </div>
+          <div class="summary-row">
+            <span>رسوم الشحن</span>
+            <span id="summaryShipping">مجاناً</span>
+          </div>
+          <div class="summary-row discount hidden" id="summaryDiscountRow">
+            <span id="summaryDiscountLabel">الخصم</span>
+            <span id="summaryDiscount">-0 ج.م</span>
+          </div>
+          <div class="summary-row final">
+            <span>الإجمالي النهائي</span>
+            <span id="summaryTotal">0 ج.م</span>
+          </div>
+        </div>
+
+        <button type="button" class="confirm-order-btn" onclick="confirmOrder()">تأكيد وإتمام الطلب</button>
+        <div class="form-error hidden" id="checkoutError"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order Confirmation View -->
+  <section class="checkout-wrapper hidden" id="confirmationView">
+    <div class="checkout-stepper" aria-label="مراحل إتمام الطلب">
+      <div class="step done">
+        <span class="step-num">✓</span>
+        <span>سلة التسوق</span>
+      </div>
+      <div class="step-line done"></div>
+      <div class="step done">
+        <span class="step-num">✓</span>
+        <span>الشحن والدفع</span>
+      </div>
+      <div class="step-line done"></div>
+      <div class="step done">
+        <span class="step-num">✓</span>
+        <span>تم التأكيد</span>
+      </div>
+    </div>
+
+    <div class="confirmation-card">
+      <div class="confirm-icon">✓</div>
+      <h2>تم استلام طلبك بنجاح!</h2>
+      <p>شكراً لتسوقك من متجر الربيع. سنبدأ فوراً في تجهيز طلبك وإرساله إليك.</p>
+      <div class="order-number-badge" id="confirmOrderNumber">رقم الطلب: #RB-000000</div>
+      <div class="confirm-summary-box" id="confirmSummaryBox"></div>
+      <div class="confirm-items-box" id="confirmItemsList"></div>
+      <div class="confirm-actions">
+        <button type="button" class="confirm-order-btn" onclick="finishAndReturn()">متابعة التسوق</button>
+        <button type="button" class="back-store-btn" onclick="window.print()">طباعة الفاتورة 🖨️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Details Modal -->
+  <div class="modal-overlay" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="handleModalBackdropClick(event)">
+    <div class="modal-card" id="modalCard" onclick="event.stopPropagation()">
+      <button type="button" aria-label="إغلاق النافذة" class="modal-close-btn" onclick="closeProductModal()">✕</button>
+      <div class="modal-content-grid" id="modalDynamicContent"></div>
+    </div>
+  </div>
+
+  <!-- Store Owner Admin Modal -->
+  <div class="modal-overlay" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle" onclick="handleAdminBackdropClick(event)">
+    <div class="modal-card admin-modal-card" onclick="event.stopPropagation()">
+      <button type="button" aria-label="إغلاق لوحة الإدارة" class="modal-close-btn" onclick="closeAdminModal()">✕</button>
+      <div class="admin-modal-header">
+        <div>
+          <span class="admin-badge">لوحة صاحب الموقع</span>
+          <h2 id="adminModalTitle">إدارة المنتجات والأسعار والصور</h2>
+          <p class="admin-subtitle">غيّر الأسعار، بدّل أو أضف صور المنتجات، أو أضف منتجات جديدة — التعديلات تظهر فوراً في المتجر.</p>
+        </div>
+        <div class="admin-header-actions">
+          <label class="owner-mode-toggle" title="إظهار زر تعديل سريع على كل منتج في المتجر">
+            <input type="checkbox" id="ownerQuickEditToggle" onchange="toggleOwnerQuickMode(this.checked)" />
+            <span>أزرار التعديل السريع</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="admin-toolbar">
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="admin-tab-btn active" id="adminTabList" onclick="switchAdminView('list')">قائمة المنتجات</button>
+          <button type="button" class="admin-tab-btn" id="adminTabAdd" onclick="startAddNewProduct()">+ إضافة منتج جديد</button>
+        </div>
+
+        <div class="admin-data-actions">
+          <button type="button" class="admin-mini-btn" onclick="copyProductsForPublish()" title="نسخ كود المنتجات لوضعه داخل js/app.js قبل رفع الموقع">نسخ كود النشر</button>
+          <button type="button" class="admin-mini-btn" onclick="exportCatalogJson()" title="تنزيل نسخة احتياطية من المنتجات">تصدير JSON</button>
+          <label class="admin-mini-btn" title="استيراد ملف منتجات JSON">
+            استيراد JSON
+            <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" onchange="importCatalogJson(event)" />
+          </label>
+          <button type="button" class="admin-mini-btn danger" onclick="resetCatalogToDefaults()" title="إرجاع المنتجات الأصلية">استعادة الافتراضي</button>
+        </div>
+      </div>
+
+      <div class="admin-local-notice">
+        <span>💡 التعديلات هنا تُحفظ على هذا المتصفح فقط. لإظهارها للجميع عند فتح الرابط، انسخ كود النشر وضعه مكان <code>DEFAULT_PRODUCTS</code> في ملف <code>js/app.js</code>.</span>
+      </div>
+
+      <div class="admin-modal-body" id="adminDynamicContent"></div>
+    </div>
+  </div>
+
+  <!-- Shared Backdrop & Cart Drawer -->
+  <div class="overlay" id="overlay" onclick="closeOverlays()"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="سلة التسوق">
+    <div class="drawer-header">
+      <div class="drawer-title-wrap">
+        <h3>سلة التسوق</h3>
+        <button type="button" class="clear-cart-btn hidden" id="clearCartBtn" onclick="clearCart()">إفراغ السلة</button>
+      </div>
+      <button type="button" class="close-btn" onclick="toggleCart(false)" aria-label="إغلاق السلة">✕</button>
+    </div>
+
+    <div class="shipping-progress-box">
+      <p id="shippingProgressText">أضف منتجات بقيمة 1,500 ج.م للحصول على شحن سريع مجاني</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="shippingProgressBar" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div class="drawer-items" id="cartItems"></div>
+
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>الإجمالي</span>
+        <span id="cartTotal">0 ج.م</span>
+      </div>
+      <button type="button" class="checkout-btn" id="checkoutBtn" onclick="checkout()">إتمام الطلب</button>
+    </div>
+  </aside>
+
+  <!-- Floating Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon">✓</span>
+    <span id="toastMessage">تمت الإضافة بنجاح</span>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="#top" class="brand" onclick="returnToStore()">🌿 الربيع<span class="brand-dot">.</span></a>
+        <p>وجهتك الأولى للأزياء العصرية المريحة لجميع أفراد العائلة بخامات قطنية مختارة بعناية.</p>
+      </div>
+      <div class="footer-col">
+        <h4>الأقسام</h4>
+        <a href="#products" onclick="returnToStore(false); setFilter('men')">ملابس رجالية</a>
+        <a href="#products" onclick="returnToStore(false); setFilter('women')">ملابس نسائية</a>
+        <a href="#products" onclick="returnToStore(false); setFilter('kids')">ملابس أطفال</a>
+        <a href="#admin" onclick="openAdminModal(); return false;">لوحة إدارة المتجر ✏️</a>
+      </div>
+      <div class="footer-col">
+        <h4>خدمة العملاء</h4>
+        <span>الشحن والتوصيل خلال 24-48 ساعة</span>
+        <span>استبدال واسترجاع مجاني خلال 14 يوم</span>
+        <span>الدعم الفني: support@alrabea-store.eg</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      جميع الحقوق محفوظة © 2026 متجر الربيع للأزياء
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
